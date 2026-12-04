@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import { prefersReducedMotion } from '@abcnews/env-utils';
-  import { curveCardinal, line, type CurveFactory } from 'd3-shape';
+  import { curveCardinal, line, curveStep, type CurveFactory } from 'd3-shape';
   import { Tween } from 'svelte/motion';
   import type { LayerCakeGroupedDataGroupValuesType } from '../../lib/types';
   import { type ScaleLinear } from 'd3-scale';
@@ -21,6 +21,8 @@
   }
 
   let { stroke, strokeWidth, dasharray, curve = curveCardinal, data, xScale, yScale }: Props = $props();
+
+  $inspect(curve);
 
   const tween = Tween.of(
     () => {
@@ -51,6 +53,7 @@
   in:fade={fadeInOpts}
   out:fade={fadeOutOpts}
   class="line"
+  class:thin-on-mobile={curve === curveStep}
   style:--line-dasharray={dasharray ? dasharray : undefined}
   style:--stroke-width={strokeWidth ? `${strokeWidth}px` : '2px'}
 >
@@ -71,6 +74,12 @@
     &.outline {
       stroke-width: calc(var(--stroke-width, 2px) + 1px);
       stroke: #fff;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .thin-on-mobile .path-line {
+      --stroke-width: 1px;
     }
   }
 </style>
