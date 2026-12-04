@@ -22,8 +22,6 @@
 
   let { stroke, strokeWidth, dasharray, curve = curveCardinal, data, xScale, yScale }: Props = $props();
 
-  $inspect(curve);
-
   const tween = Tween.of(
     () => {
       return data.map(d => {
@@ -79,7 +77,7 @@
 
   @media (max-width: 600px) {
     .thin-on-mobile .path-line {
-      --stroke-width: 1px;
+      --stroke-width: 1.5px;
     }
   }
 </style>
