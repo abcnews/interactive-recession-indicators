@@ -1,6 +1,6 @@
 {
   "name": "interactive-recession-indicators",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "A project generated from aunty's svelte project template.",
   "license": "MIT",
   "private": true,
@@ -64,5 +64,10 @@
     "svelte-vega": "^4.0.1",
     "valibot": "^1.0.0"
   },
-  "type": "module"
+  "type": "module",
+  "allowScripts": {
+    "core-js@3.51.0": true,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
+  }
 }

@@ -19,7 +19,10 @@ const entryPoint = isTS ? 'src/index.ts' : 'src/index.js';
 export default defineConfig({
   base: '',
   plugins: [svelte(), es5EntryPlugin(), abcCorsPlugin()],
-  server: getServer(),
+  server: {
+    ...getServer(),
+    host: true
+  },
   build: {
     rollupOptions: {
       input: {
