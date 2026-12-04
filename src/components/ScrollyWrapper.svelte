@@ -36,7 +36,9 @@
 </Scrollyteller>
 
 <style lang="scss">
-  #app-container {
-    overflow-x: clip;
+  :global {
+    #app-container {
+      overflow-x: clip;
+    }
   }
 </style>
