@@ -34,3 +34,9 @@
 >
   <Visualisation />
 </Scrollyteller>
+
+<style lang="scss">
+  #app-container {
+    overflow-x: clip;
+  }
+</style>
